@@ -9,7 +9,7 @@ Game edukasi 3D bergaya *Subway Surfers* bertema hutan. Pemain berlari di 3 laju
 
 ---
 
-## 🚀 Cara Menjalankan
+## Cara Menjalankan
 
 Syarat: **Node.js 18 atau lebih baru** (cek dengan `node -v`).
 
@@ -30,7 +30,7 @@ Buka **http://localhost:3000** di browser.
 
 ---
 
-## 🎮 Cara Bermain
+## Cara Bermain
 
 | Aksi | Keyboard | Layar sentuh / IFP |
 |---|---|---|
@@ -47,7 +47,7 @@ Buka **http://localhost:3000** di browser.
 
 ---
 
-## 📁 Struktur Folder
+## Struktur Folder
 
 ```
 outrun-the-bear/
@@ -100,14 +100,14 @@ players (1) ──< game_sessions (1) ──< quiz_attempts >── (1) question
 
 | Tabel | Isi |
 |---|---|
-| `players` | nama pemain (unik) |
+| `players` | namaquestionsunik) |
 | `questions` | soal, opsi A–D, kunci, pembahasan, topik |
 | `game_sessions` | skor lari, koin, jarak, nyawa, kuis benar, Weighted Score, grade, hasil (win/lose) |
 | `quiz_attempts` | jawaban per soal per sesi, dipakai untuk analisis tingkat kesulitan soal |
 
 ---
 
-## ⚖️ Weighted Scoring
+##  Weighted Scoring
 
 Setiap komponen dinormalisasi ke skala 0–100, lalu dikalikan bobotnya (`src/services/ScoringService.js`):
 
@@ -128,7 +128,7 @@ Grade: **A** ≥ 85 · **B** ≥ 70 · **C** ≥ 55 · **D** ≥ 40 · **E** < 4
 Contoh: kuis 4/5 (80), jarak 1350 m (90), koin 320 (64), nyawa 2 (66,67), menang (100):
 `0.4×80 + 0.25×90 + 0.2×64 + 0.1×66.67 + 0.05×100 = 78.97` → **Grade B**
 
-## 📈 Analisis Moving Average
+##  Analisis Moving Average
 
 `src/services/MovingAverage.js` menghitung **Simple Moving Average**:
 
@@ -142,7 +142,7 @@ SMAₜ = (xₜ + xₜ₋₁ + … + xₜ₋ₙ₊₁) ÷ n
 
 ---
 
-## 🔌 REST API
+##  REST API
 
 | Method | Endpoint | Keterangan |
 |---|---|---|
@@ -164,7 +164,7 @@ Contoh body `POST /api/sessions`:
 
 ---
 
-## 🧱 Konsep yang Dipakai
+##  Konsep yang Dipakai
 
 - **OOP:** semua lapisan berbentuk class (`App`, `Database`, model, service, controller, route). Contohnya **enkapsulasi** (`static #instance` privat di `Database`), **pewarisan** (`class Player extends Model`), pola **Singleton**, dan **dependency injection** (service dikirim ke controller lewat constructor). Di sisi game ada class `SoundFX`.
 - **Asynchronous:** `async/await` untuk koneksi DB, query, transaksi, `Promise.all` untuk query paralel, dan `fetch()` dari browser untuk mengirim skor.
@@ -172,6 +172,6 @@ Contoh body `POST /api/sessions`:
 - **Sequelize:** model, validasi, relasi `hasMany/belongsTo`, transaksi, agregasi `COUNT/SUM ... GROUP BY`.
 - **Algoritma:** Fisher–Yates shuffle (soal & opsi acak), spawning rintangan yang selalu menyisakan ≥ 1 lajur aman, deteksi tabrakan per lajur, normalisasi + pembobotan, SMA dengan running sum.
 
-## 🎨 Aset
+##  Aset
 
 Semua grafis 3D (karakter, beruang, pohon, rintangan, koin, gerbang) dibuat prosedural dari geometri Three.js, dan semua suara (dengusan beruang, koin, whoosh, chime, buzzer, fanfare) disintesis dengan Web Audio API. Tidak ada file gambar atau audio eksternal.
